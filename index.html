@@ -1,430 +1,569 @@
 <!doctype html>
-<html lang="it" data-promo-scadenza="" data-promo-stato="auto">
+<html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ether Motion — spot, reel e film per brand</title>
-  <meta name="description" content="Spot, reel e film per brand, con la qualità di una troupe intera. Progetti originali realizzati con AI e strumenti professionali.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0B0B0C">
-  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon-64.png">
-  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/satoshi-medium.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    // Le entrate animate esistono solo con JavaScript. Se lo script principale non parte entro
-    // 10 secondi, la pagina torna statica e tutto resta leggibile.
-    document.documentElement.classList.add('js');
-    setTimeout(function () { if (!window.__emReady) document.documentElement.classList.remove('js'); }, 10000);
-    // La partenza 3-2-1: solo alla prima visita della sessione, mai con movimento ridotto; dura al più 1,5 s dall'inizio della
-    // navigazione (l'animazione parte già avanzata di quanto l'HTML ha tardato) e la tolgono questo timer, un tocco o un tasto,
-    // anche se lo script principale non è ancora arrivato. Se il browser nega l'archivio di sessione, non c'è.
-    try {
-      if (!sessionStorage.getItem('em-partenza') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sessionStorage.setItem('em-partenza', '1');
-        var h = document.documentElement, da = performance.now(), via = function () { h.classList.remove('in-partenza'); };
-        h.style.setProperty('--partenza-da', -Math.round(da) + 'ms');
-        h.classList.add('in-partenza');
-        setTimeout(via, Math.max(0, 1500 - da));
-        addEventListener('pointerdown', via, { once: true, passive: true });
-        addEventListener('keydown', via, { once: true });
-      }
-    } catch (e) {}
-  </script>
-  <script type="module" crossorigin src="/assets/main-G7w4K0Xo.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/mirino-DbVZgRO9.js">
-  <link rel="stylesheet" crossorigin href="/assets/mirino-BqimNqGS.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-CqHglRDa.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ether Motion · Il reparto digitale della tua attività</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts-nuovo/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts-nuovo/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Layout: pagina prodotto in stile keynote. Sezioni a tutta larghezza che alternano nero e grigio chiaro;
+   un telefono fisso al centro che cambia schermata mentre si scorre (i cinque servizi). */
+:root{
+  color-scheme:dark;
+  --black:#000; --ink:#1d1d1f; --white:#f5f5f7; --paper:#fbfbfd; --grey:#86868b; --grey2:#6e6e73; --line:#d2d2d7;
+  --violet:#8b5cf6; --violet-hi:#c4b5fd; --violet-deep:#6d28d9; --link:#a78bfa; --link-light:#6d28d9;
+  --f:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--f);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.in{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));max-width:1080px;margin:0 auto}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+
+/* barra */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(0,0,0,.8)}
+.gn{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.gn .in{display:flex;align-items:center;justify-content:space-between;height:48px;font-size:12px;letter-spacing:-.01em;max-width:1024px}
+.gn .lg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.gn .lg img{height:15px;width:auto}
+.gn ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;color:#d2d2d7}
+.gn ul a:hover{color:#fff}
+.gn .buy{background:var(--violet-deep);color:#fff;border-radius:980px;padding:5px 12px;font-weight:500}
+@media (max-width:760px){.gn ul{display:none}}
+
+/* bottoni stile keynote */
+.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--violet-deep);color:#fff;border-radius:980px;padding:12px 22px;font-size:17px;font-weight:400;transition:background .2s}
+.pill:hover{background:var(--violet)}
+.more{color:var(--link);font-size:17px;display:inline-flex;gap:4px;align-items:center}
+.more:hover{text-decoration:underline}
+.more::after{content:"›";font-size:1.15em;line-height:1}
+
+/* HERO */
+.hero{position:relative;height:170vh}
+.hero .stick{position:sticky;top:0;height:100vh;min-height:560px;display:grid;place-items:center;overflow:hidden;text-align:center}
+.hero .glow{position:absolute;width:120vmax;height:120vmax;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(109,40,217,.38),rgba(109,40,217,.08) 45%,transparent 70%);pointer-events:none}
+.hero .mark{position:absolute;left:50%;top:50%;width:min(70vw,720px);transform:translate(-50%,-50%) scale(var(--ms,1.5));opacity:var(--mo,.3);filter:blur(var(--mb,6px)) drop-shadow(0 0 60px rgba(139,92,246,.55));will-change:transform,opacity,filter;pointer-events:none}
+.hero .copy{position:relative;z-index:2;display:grid;gap:18px;justify-items:center;padding:0 22px;opacity:var(--co,1);transform:translateY(var(--cy,0px))}
+.eyebrow{font-size:21px;font-weight:600;color:var(--violet-hi);letter-spacing:-.01em}
+.hero h1{margin:0;font-size:clamp(44px,8.4vw,96px);line-height:1.03;font-weight:700;letter-spacing:-.045em;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 30%,#c9bdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin:0;font-size:clamp(19px,2.2vw,24px);color:#a1a1a6;max-width:30ch;line-height:1.3;font-weight:500}
+.hero .ctas{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--grey);display:grid;justify-items:center;gap:8px;opacity:var(--co,1)}
+.scrollcue i{width:1px;height:34px;background:linear-gradient(var(--grey),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* testo che si accende */
+.manifesto{position:relative;height:300vh}
+.manifesto .stick{position:sticky;top:0;height:100vh;min-height:520px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.manifesto .ln{grid-area:1/1;margin:0;font-size:clamp(56px,11vw,150px);font-weight:700;letter-spacing:-.055em;line-height:1;
+  opacity:var(--o,0);transform:scale(var(--s,1.15));filter:blur(var(--b,10px));will-change:transform,opacity,filter}
+.manifesto .ln.v{background:linear-gradient(180deg,#fff 20%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.manifesto .fin{grid-area:1/1;align-self:end;margin:0 0 14vh;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;color:#a1a1a6;max-width:26ch;opacity:var(--o,0);transform:translateY(var(--y,20px));padding:0 22px}
+.manifesto .fin b{color:#f5f5f7;font-weight:600}
+.manifesto .grid{display:grid;place-items:center;width:100%;height:100%}
+
+/* TELEFONO */
+.tour{position:relative;height:620vh}
+.tour .stick{position:sticky;top:0;height:100vh;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;max-width:1180px;margin:0 auto;
+  padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.tourhead{text-align:center;font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1.05;margin:0 auto;padding:40px 22px 0;max-width:16ch;text-wrap:balance}
+.tourhead span{color:var(--grey)}
+.txt{position:relative;min-height:240px}
+.txt article{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.1,1);display:grid;gap:10px;align-content:start}
+.txt article.on{opacity:1;transform:none}
+.txt .ch{font-size:14px;font-weight:600;color:var(--violet-hi);letter-spacing:0}
+.txt h3{margin:0;font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.txt p{margin:0;color:#a1a1a6;font-size:19px;line-height:1.38;max-width:26ch;font-weight:500}
+.txt p b{color:#f5f5f7;font-weight:600}
+.rail{display:grid;gap:14px;justify-self:end}
+.rail button{appearance:none;background:none;border:0;color:#48484a;font:600 15px var(--f);letter-spacing:-.01em;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer;padding:2px 0;transition:color .3s}
+.rail button i{width:8px;height:8px;border-radius:50%;background:#3a3a3c;transition:all .35s}
+.rail button.on{color:#f5f5f7}
+.rail button.on i{background:var(--violet);box-shadow:0 0 14px var(--violet);transform:scale(1.3)}
+
+.phone{width:min(300px,72vw);aspect-ratio:300/620;border-radius:52px;padding:11px;position:relative;
+  background:linear-gradient(145deg,#3a3a3c,#1c1c1e 40%,#2c2c2e);box-shadow:0 0 0 1.5px #48484a inset,0 50px 120px rgba(109,40,217,.35),0 30px 60px rgba(0,0,0,.6)}
+.phone::before{content:"";position:absolute;right:-3px;top:150px;width:3px;height:70px;border-radius:2px;background:#2c2c2e}
+.scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#000}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:9}
+.sb{position:absolute;top:13px;left:26px;right:24px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;z-index:8;letter-spacing:0}
+.lay{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .55s,transform .8s cubic-bezier(.2,.8,.1,1)}
+.lay.on{opacity:1;transform:none}
+
+/* schermata 1: sito */
+.s1{background:#fbf8f3;color:#1d1d1f}
+.s1 .img{height:52%;background:radial-gradient(circle at 30% 70%,rgba(255,196,120,.85),transparent 55%),radial-gradient(circle at 75% 30%,rgba(196,72,40,.75),transparent 60%),linear-gradient(160deg,#3b1d12,#8a3b1c);position:relative}
+.s1 .img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.s1 .img b{position:absolute;left:18px;bottom:14px;z-index:2;color:#fff;font-size:24px;line-height:1.05;letter-spacing:-.03em}
+.s1 .img small{position:absolute;left:18px;top:52px;z-index:2;color:#fff;font-size:11px;letter-spacing:.08em;opacity:.9}
+.s1 .bd{padding:14px 16px;display:grid;gap:10px}
+.s1 .bt{background:#1d1d1f;color:#fff;border-radius:12px;padding:11px;text-align:center;font-size:13px;font-weight:600;animation:press 3s ease-in-out infinite}
+@keyframes press{45%,55%{transform:scale(.96);background:var(--violet-deep)}}
+.s1 .it{display:flex;justify-content:space-between;font-size:12.5px;padding-bottom:8px;border-bottom:1px solid #e8e3da}
+.s1 .it span:last-child{color:#86868b}
+/* schermata 2: reel */
+.s2{background:linear-gradient(170deg,#1e1b4b,#7c3aed 45%,#f0abfc)}
+.s2 .mv{position:absolute;inset:-30%;background:radial-gradient(closest-side at 40% 40%,rgba(255,255,255,.35),transparent),radial-gradient(closest-side at 65% 70%,rgba(34,211,238,.45),transparent);animation:mv 6s ease-in-out infinite alternate}
+@keyframes mv{to{transform:translate(10%,-12%) rotate(14deg)}}
+.s2 .pb{position:absolute;top:50px;left:14px;right:14px;display:flex;gap:4px}
+.s2 .pb i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.s2 .pb i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:fill 9s linear infinite}
+.s2 .pb i:nth-child(2)::after{animation-delay:3s}.s2 .pb i:nth-child(3)::after{animation-delay:6s}
+@keyframes fill{0%{transform:scaleX(0)}33%,100%{transform:scaleX(1)}}
+.s2 .hk{position:absolute;left:18px;right:18px;top:38%;text-align:center;font-size:26px;font-weight:800;line-height:1.02;letter-spacing:-.04em;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.s2 .side{position:absolute;right:12px;bottom:90px;display:grid;gap:16px;justify-items:center;font-size:11px;font-weight:600}
+.s2 .side b{font-size:24px;line-height:1}
+.s2 .side .h{animation:pop 1.6s infinite;color:#ff375f}
+@keyframes pop{25%{transform:scale(1.3)}}
+.s2 .cap{position:absolute;left:14px;right:60px;bottom:30px;font-size:12px;line-height:1.35}
+.s2 .cap b{display:block;margin-bottom:3px}
+/* schermata 3: spot */
+.s3{background:#000;display:grid;place-items:center}
+.s3 .film{width:100%;aspect-ratio:9/16;position:relative;overflow:hidden}
+.s3 .film::before{content:"";position:absolute;inset:-25%;background:radial-gradient(closest-side at 35% 45%,rgba(232,181,106,.75),transparent 70%),radial-gradient(closest-side at 70% 60%,rgba(109,40,217,.85),transparent 70%),#0b0a0e;animation:mv 7s ease-in-out infinite alternate}
+.s3 .flare{position:absolute;left:-40%;top:42%;width:180%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,236,200,.9),transparent);animation:flare 4s ease-in-out infinite}
+@keyframes flare{0%,100%{opacity:.2;transform:translateX(-10%)}50%{opacity:1;transform:translateX(10%)}}
+.s3 .lb{position:absolute;left:0;right:0;height:13%;background:#000;z-index:2}.s3 .lb.t{top:0}.s3 .lb.b{bottom:0}
+.s3 .tc{position:absolute;left:14px;right:14px;bottom:15%;z-index:3;display:flex;justify-content:space-between;font:500 10.5px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.85);letter-spacing:.06em}
+.s3 .tc b{color:#ff453a}
+.s3 .tt{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font-size:11px;letter-spacing:.5em;color:rgba(255,255,255,.85);font-weight:500;text-indent:.5em}
+/* schermata 4: ugc */
+.s4{background:linear-gradient(180deg,#3a2c25,#8c6a58 55%,#c9a48b)}
+.s4 .bk{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,228,206,.55),transparent 32%),radial-gradient(ellipse at 50% 95%,rgba(20,16,14,.9),transparent 55%);filter:blur(2px);animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:translate(1.5%,-1%) rotate(.6deg)}}
+.s4 .rec{position:absolute;top:52px;left:16px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;letter-spacing:.06em}
+.s4 .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff453a;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.s4 .wd{position:absolute;left:14px;right:14px;bottom:70px;text-align:center;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.s4 .wd span{display:inline-block;opacity:.25;transition:opacity .2s}
+.s4 .wd span.on{opacity:1;color:#fff}
+.s4 .wd span.k{color:#fde047}
+/* schermata 5: assistente */
+/* video veri nel telefono */
+.lay .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.s2,.s3,.s4{background:#000}
+.s2::after,.s3::after,.s4::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.45),transparent 18%,transparent 70%,rgba(0,0,0,.6))}
+.s2 .pb,.s2 .side,.s2 .cap,.s3 .lbl,.s4 .lbl,.s4 .rec,.lay .dots{z-index:3}
+.lay .lbl{position:absolute;left:16px;right:16px;bottom:34px;display:grid;gap:2px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.lay .lbl small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.lay .lbl b{font-size:17px;letter-spacing:-.02em;transition:opacity .3s}
+.lay .dots{position:absolute;left:16px;bottom:20px;display:flex;gap:5px}
+.lay .dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);transition:all .3s}
+.lay .dots i.on{width:16px;background:#fff}
+.s4 .rec{z-index:3}
+/* sito vero che scorre nel telefono */
+.s1{background:#0b0b0c}
+.s1 .site{position:absolute;left:0;right:0;top:0;padding-top:46px;background:#0b0b0c}
+.s1 .site img{display:block;width:100%;height:auto;animation:sitescroll 16s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sitescroll{0%,12%{transform:translateY(0)}45%,58%{transform:translateY(-38%)}88%,100%{transform:translateY(0)}}
+.s1::before{content:"";position:absolute;left:0;right:0;top:0;height:50px;z-index:2;background:linear-gradient(#0b0b0c 80%,rgba(11,11,12,0))}
+.s5{background:#000;display:flex;flex-direction:column}
+.s5 .top{padding:52px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1c1c1e}
+.s5 .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:grid;place-items:center;font-size:11px;font-weight:700}
+.s5 .top b{font-size:13px;display:block}.s5 .top small{font-size:11px;color:#30d158}
+.s5 .ms{flex:1;padding:12px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end;overflow:hidden}
+.s5 .m{max-width:80%;padding:8px 11px;border-radius:18px;font-size:12.5px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.96);transition:all .35s cubic-bezier(.2,.8,.1,1)}
+.s5 .m.on{opacity:1;transform:none}
+.s5 .u{align-self:flex-end;background:#2c2c2e}
+.s5 .a{align-self:flex-start;background:var(--violet-deep)}
+.s5 .clock{text-align:center;font-size:10.5px;color:#86868b}
+
+@media (max-width:900px){
+  .tour{height:560vh}
+  .tour .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-items:center;align-content:center;gap:22px;padding-top:56px}
+  .phone{width:min(230px,58vw)}
+  .rail{display:none}
+  .txt{min-height:150px;width:100%;max-width:420px;text-align:center;order:2}
+  .txt p{max-width:none}
+}
+
+
+/* LAVORI */
+.works{padding:120px 0 110px;background:#000}
+.works .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.works h2{margin:0;font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.works .hd p{margin:12px 0 0;color:#a1a1a6;font-size:clamp(19px,2vw,22px);font-weight:500;max-width:34ch;line-height:1.3}
+.seg{display:inline-flex;background:#1d1d1f;border-radius:980px;padding:4px;gap:2px}
+.seg button{appearance:none;border:0;background:transparent;color:#a1a1a6;font:500 15px var(--f);letter-spacing:-.01em;padding:8px 16px;border-radius:980px;cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:#f5f5f7;color:#1d1d1f}
+.strip{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;
+  padding-left:max(22px,calc((100vw - 1080px)/2 + 22px));padding-right:22px;scroll-padding-left:max(22px,calc((100vw - 1080px)/2 + 22px))}
+.strip::-webkit-scrollbar{display:none}
+.wk{flex:none;scroll-snap-align:start;display:grid;align-content:start;gap:12px;cursor:pointer;appearance:none;border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit}
+.wk .v{display:block;height:min(460px,62vh);aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;position:relative;background:#1d1d1f;transition:transform .6s cubic-bezier(.2,.8,.1,1)}
+.wk:hover .v{transform:scale(.985)}
+.wk video,.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk .play{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(245,245,247,.88);color:#000;display:grid;place-items:center;font-size:14px;backdrop-filter:blur(10px);transition:transform .3s}
+.wk:hover .play{transform:scale(1.12)}
+.wk .cap{display:grid;gap:2px;padding-left:4px}
+.wk .cap small{font-size:13px;font-weight:600;color:var(--violet-hi)}
+.wk .cap b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.wk[hidden]{display:none}
+@media (max-width:700px){.wk .v{height:auto;width:86vw}.wk.vert .v{width:56vw}}
+.works .nav2{display:flex;justify-content:flex-end;gap:14px;margin-top:22px}
+.works .nav2 button{appearance:none;width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#f5f5f7;font-size:20px;cursor:pointer}
+.works .nav2 button:hover{background:#48484a}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 60px) 16px calc(env(safe-area-inset-bottom,0px) + 30px);opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb video{max-width:min(1100px,100%);max-height:100%;border-radius:18px;background:#000}
+.lb .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:0;background:#333336;color:#fff;font-size:18px;cursor:pointer}
+.lb .t{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:max(20px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px}
+
+/* SEZIONE CHIARA */
+.light{background:var(--white);color:var(--ink);padding:130px 0 120px}
+.light .h2{font-size:clamp(40px,6vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:0 0 18px;text-wrap:balance}
+.light .h2 span{color:var(--grey2)}
+.light .lede{font-size:clamp(19px,2vw,24px);color:var(--grey2);font-weight:500;max-width:36ch;margin:0 0 60px;line-height:1.3}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.tile{background:#fff;border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;gap:10px;min-height:340px;overflow:hidden;position:relative;transition:transform .5s cubic-bezier(.2,.8,.1,1),box-shadow .5s}
+.tile:hover{transform:scale(1.015);box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.tile.w2{grid-column:span 2}.tile.w3{grid-column:span 3}.tile.w4{grid-column:span 4}
+@media (max-width:860px){.tile .ring{display:none}.bento{grid-template-columns:minmax(0,1fr)}.tile.w2,.tile.w3,.tile.w4{grid-column:auto}}
+.tile .k{font-size:14px;font-weight:600;color:var(--grey2)}
+.tile .big{font-size:clamp(64px,8vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.95;
+  background:linear-gradient(120deg,#6d28d9,#a855f7 50%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile h3{margin:0;font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.tile p{margin:0;color:var(--grey2);font-size:17px;font-weight:500;line-height:1.35;max-width:34ch}
+.tile .more{color:var(--link-light);margin-top:auto;font-size:16px}
+.tile.dark{background:#000;color:#f5f5f7}
+.tile.dark p{color:#a1a1a6}
+.tile.dark .more{color:var(--link)}
+.tile>*{position:relative;z-index:1}
+.tile .ring{position:absolute;z-index:0;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:18px solid transparent;
+  background:conic-gradient(from var(--a,0deg),#6d28d9,#a855f7,#ec4899,#6d28d9) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 8s linear infinite;opacity:.9}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--a:360deg}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{background:#f5f5f7;border-radius:980px;padding:7px 13px;font-size:14px;font-weight:500}
+
+/* confronto */
+.compare{padding:130px 0;background:var(--paper);color:var(--ink);text-align:center}
+.compare .h2{font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.045em;margin:0 0 70px;line-height:1.05}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:70px}}
+.col{display:grid;gap:14px;justify-items:center;align-content:start}
+.col svg{width:64px;height:64px}
+.col .ch{font-size:14px;font-weight:600;color:var(--violet-deep)}
+.col h3{margin:0;font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.col p{margin:0;color:var(--grey2);font-weight:500;max-width:28ch}
+.col ul{list-style:none;margin:10px 0 0;padding:0;width:100%;max-width:260px}
+.col li{padding:14px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500}
+
+/* carosello */
+.how{padding:120px 0 130px;background:var(--black)}
+.how .h2{font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.045em;margin:0 0 40px;line-height:1.05}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:min(372px,82vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding-left:max(22px,calc((100vw - 1080px)/2 + 22px));padding-right:22px;scroll-padding-left:max(22px,calc((100vw - 1080px)/2 + 22px))}
+.car::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;height:500px;border-radius:28px;padding:32px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:#1c1c1e;min-width:0}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 62%,rgba(0,0,0,.78)),var(--img,none) center 58%/cover,#050507}
+@media (max-width:600px){.card::before{background-size:auto,auto 70%;background-repeat:no-repeat;background-position:0 0,center 62%}}
+.card>*{position:relative}
+.card .n{font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.card h3{margin:8px 0 0;font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.card p{margin:0;font-size:17px;font-weight:500;color:rgba(255,255,255,.85);line-height:1.38}
+.car-nav{display:flex;justify-content:flex-end;gap:14px;margin-top:26px}
+.car-nav button{appearance:none;width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#f5f5f7;font-size:20px;cursor:pointer;transition:background .2s}
+.car-nav button:hover{background:#48484a}
+
+/* finale */
+.final{text-align:center;padding:170px 0 150px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;bottom:-60%;width:140vmax;height:100vmax;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(109,40,217,.45),transparent 70%);pointer-events:none}
+.final>*{position:relative}
+.final h2{margin:0 auto;font-size:clamp(44px,7.4vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1.02;max-width:13ch;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 40%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:#a1a1a6;font-size:21px;font-weight:500;margin:22px auto 34px;max-width:32ch}
+.final .ctas{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap}
+.final .num{margin-top:22px;color:#86868b;font-size:15px}
+footer{background:var(--white);color:var(--grey2);font-size:12px;padding:22px 0 30px;letter-spacing:-.01em}
+footer .in{display:grid;gap:12px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+footer a{color:#424245}
+footer a:hover{text-decoration:underline}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+
+.rv{transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.1,1)}
+.rv.wait{opacity:.001;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{height:auto}.hero .stick{position:relative;height:auto;min-height:100vh}
+  .rv.wait{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <!-- La coda di inizio pellicola (P6): la mostra la classe `in-partenza` su <html>, messa dallo script nel <head>; senza, resta nascosta. -->
-  <div class="partenza" aria-hidden="true" hidden>
-    <p class="label partenza__scritta partenza__scritta--alto">Testa · Bobina 01</p>
-    <div class="partenza__quadro">
-      <span class="partenza__anello"></span>
-      <span class="partenza__lancetta"></span>
-      <span class="partenza__cifra">3</span><span class="partenza__cifra">2</span><span class="partenza__cifra">1</span>
+
+<nav class="gn" aria-label="Menu">
+  <div class="in">
+    <a class="lg" href="#top"><img src="logo-em.png" alt="" width="32" height="15">Ether Motion</a>
+    <ul>
+      <li><a href="#lavori">Lavori</a></li>
+      <li><a href="#tour">Servizi</a></li>
+      <li><a href="#perche">Perché noi</a></li>
+      <li><a href="#confronto">Cosa ti serve</a></li>
+      <li><a href="#come">Come funziona</a></li>
+    </ul>
+    <a class="buy" href="#contatti">Parliamone</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="stick">
+      <div class="glow"></div>
+      <img class="mark" src="logo-em-512.png" alt="" aria-hidden="true">
+      <div class="copy">
+        <div class="eyebrow">Ether Motion</div>
+        <h1>Il reparto digitale della tua attività.</h1>
+        <p class="sub">Sito, social, spot, video UGC e un assistente che risponde ai clienti. Una squadra sola.</p>
+        <div class="ctas"><a class="pill" href="#contatti">Parliamone</a><a class="more" href="#tour">Guarda come funziona</a></div>
+      </div>
+      <div class="scrollcue" aria-hidden="true">Scorri<i></i></div>
     </div>
-    <p class="label partenza__scritta partenza__scritta--basso">Ether Motion</p>
-  </div>
-  <div class="progress" aria-hidden="true"></div>
-  <button class="hint" id="hint" type="button" aria-hidden="true" tabindex="-1" hidden>Scorri <span aria-hidden="true">↓</span></button>
-  <a class="skip" href="#lavoro">Vai ai lavori</a>
+  </section>
 
-  <header class="masthead">
-    <a class="brand" href="#apertura" aria-label="Ether Motion, torna all'inizio">
-      <img class="brand__logo" src="/brand/logo.png" alt="Ether Motion" width="90" height="64">
-    </a>
-    <nav class="masthead__nav" aria-label="Pagine">
-      <a class="masthead__cta" href="/prezzi/">Primi 5 clienti</a>
-      <a class="masthead__cta" href="#contatto">Scrivici</a>
-    </nav>
-  </header>
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="mani">
+    <div class="stick"><div class="grid">
+      <p class="ln">Ti cercano.</p>
+      <p class="ln">Ti scelgono.</p>
+      <p class="ln v">Ti scrivono.</p>
+      <p class="fin">In tutti e tre i momenti <b>ci siamo noi.</b></p>
+    </div></div>
+  </section>
 
-  <main>
-    <section class="opener" id="apertura" aria-labelledby="opener-title">
-      <div class="opener__media" aria-hidden="true">
-  <picture><source media="(min-width: 900px)" srcset="/media/almere/poster-lg.jpg"><img class="opener__poster" src="/media/almere/poster-sm.jpg" alt="" fetchpriority="high" decoding="async"></picture>
-  <video class="opener__video" muted loop playsinline preload="none" data-src="/media/almere/loop-sm.mp4" data-src-hd="/media/almere/loop-lg.mp4"></video>
-</div>
-      <div class="opener__copy">
-        <h1 class="title opener__title reveal" id="opener-title"><span class="line"><span>Spot, reel e film per brand.</span></span></h1>
-        <p class="lead opener__lead">Con la qualità di una troupe intera.</p>
-        <a class="button opener__play" href="/media/almere/film-sm.mp4" data-play="almere" data-title="Profumo">Guarda lo spot del profumo</a>
-      </div>
-      <div class="cue" aria-hidden="true"><span class="cue__txt label">Scorri</span><span class="arrows"><svg viewBox="0 0 28 12"><path d="M2 2l12 8 12-8"/></svg><svg viewBox="0 0 28 12"><path d="M2 2l12 8 12-8"/></svg><svg viewBox="0 0 28 12"><path d="M2 2l12 8 12-8"/></svg></span></div>
-    </section>
-
-    <section class="set" id="set" aria-labelledby="set-title">
-      <div class="set__pin">
-        <div class="set__stage" data-intro="0,4" data-close="33.4,37.5" aria-hidden="true">
-  <video class="set__video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback data-src-journey="/media/_viaggio/viaggio-sm.mp4" data-src-journey-hd="/media/_viaggio/viaggio-lg.mp4"></video>
-</div>
-        <header class="set__intro">
-          <p class="label">La troupe</p>
-          <h2 class="title reveal" id="set-title"><span class="line"><span>Dietro ogni film</span></span><span class="line"><span>c'è una troupe.</span></span></h2>
-        </header>
-        <ol class="stations">
-          <li class="station" id="postazione-regia" data-station="regia" data-at="7.6,10.6">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>01 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Regia</span></span></h3>
-    <p class="station__line">Ogni film parte da un piano: le scene, il loro ordine, un&#39;immagine per ognuna.</p>
-  </div>
-  <figure class="artifact artifact--image"><picture><source media="(min-width: 900px)" srcset="/stations/regia-lg.jpg"><img src="/stations/regia-sm.jpg" alt="Foglio con sei immagini chiave dello spot del profumo, numerate con la scena: il velo, l&#39;auto di notte, la donna in città, la svolta, la pelle, il flacone." style="aspect-ratio: 8 / 5" loading="lazy" decoding="async"></picture><figcaption class="artifact__caption">Lo spot del profumo è fatto di dodici scene, ognuna con la sua immagine chiave. Qui sei, nell&#39;ordine del film.</figcaption></figure>
-</li>
-<li class="station" id="postazione-casting" data-station="casting" data-at="11,13.4">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>02 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Casting</span></span></h3>
-    <p class="station__line">Un volto, sempre lo stesso, in ogni scena in cui compare.</p>
-  </div>
-  <figure class="artifact artifact--image"><picture><source media="(min-width: 900px)" srcset="/stations/casting-lg.jpg"><img src="/stations/casting-sm.jpg" alt="Scheda della modella dello spot del profumo: figura intera di fronte e di spalle in un abito nero, e il primo piano del volto." style="aspect-ratio: 3 / 2" loading="lazy" decoding="async"></picture><figcaption class="artifact__caption">La modella dello spot del profumo in tre viste: di fronte, di spalle, il volto.</figcaption></figure>
-</li>
-<li class="station" id="postazione-scenografia" data-station="scenografia" data-at="15,18">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>03 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Scenografia e prodotto</span></span></h3>
-    <p class="station__line">Luoghi, oggetti e packaging disegnati da zero.</p>
-  </div>
-  <figure class="artifact artifact--image"><picture><source media="(min-width: 900px)" srcset="/stations/scenografia-lg.jpg"><img src="/stations/scenografia-sm.jpg" alt="Il flacone di profumo ripreso di fronte, squadrato, col tappo metallico e il nome inciso, fra due quinte nere." style="aspect-ratio: 43 / 24" loading="lazy" decoding="async"></picture><ul class="artifact__lines"><li>testo ALMÈRE · dichiarato: esatto · misurato: esatto, accento grave incluso · passa</li><li>tappo ÷ altezza totale · dichiarato 0,22 · misurato 0,241 · passa</li><li>La tolleranza non si sposta dopo.</li></ul><figcaption class="artifact__caption">Il flacone dello spot in ripresa frontale: su questo file sono state misurate le sue proporzioni, in pixel.</figcaption></figure>
-</li>
-<li class="station" id="postazione-fotografia" data-station="fotografia" data-at="19,22">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>04 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Fotografia</span></span></h3>
-    <p class="station__line">Ogni inquadratura nasce da un&#39;immagine chiave: luce, obiettivo, composizione.</p>
-  </div>
-  <figure class="artifact artifact--pair" style="--ratio: 16 / 9"><div class="pair"><div class="pair__shot pair__shot--before"><picture><source media="(min-width: 900px)" srcset="/stations/fotografia-kf-lg.jpg"><img src="/stations/fotografia-kf-sm.jpg" alt="Immagine chiave della scena 12: il flacone sul piano lucido, con la luce che arriva di lato." style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"></picture><span class="label pair__label">Immagine chiave</span></div><div class="pair__shot pair__shot--after"><picture><source media="(min-width: 900px)" srcset="/stations/fotografia-film-lg.jpg"><img src="/stations/fotografia-film-sm.jpg" alt="Fotogramma del film: la stessa inquadratura, il flacone sul piano scuro illuminato di lato." style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"></picture><span class="label pair__label">Nel film</span></div></div><figcaption class="artifact__caption">Lo spot del profumo: l&#39;immagine chiave della scena 12 e la stessa inquadratura nel film finito.</figcaption></figure>
-</li>
-<li class="station" id="postazione-montaggio" data-station="montaggio" data-at="23.2,25.8">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>05 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Montaggio</span></span></h3>
-    <p class="station__line">Stacchi scelti fotogramma per fotogramma.</p>
-  </div>
-  <figure class="artifact artifact--strip"><ol class="strip"><li><img src="/stations/montaggio-1-sm.jpg" alt="Fotogramma: S02 SILK/WIND · 2,375 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S02 SILK/WIND · 2,375 s</span></li><li><img src="/stations/montaggio-2-sm.jpg" alt="Fotogramma: S03 WATER/IMPACT · 3,417 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S03 WATER/IMPACT · 3,417 s</span></li><li><img src="/stations/montaggio-3-sm.jpg" alt="Fotogramma: S04 NIGHT DRIVE · 4,583 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S04 NIGHT DRIVE · 4,583 s</span></li><li><img src="/stations/montaggio-4-sm.jpg" alt="Fotogramma: S07 BOTTLE REVEAL · 9,167 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S07 BOTTLE REVEAL · 9,167 s</span></li><li><img src="/stations/montaggio-5-sm.jpg" alt="Fotogramma: S10 THE RELEASE · 13,125 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S10 THE RELEASE · 13,125 s</span></li><li><img src="/stations/montaggio-6-sm.jpg" alt="Fotogramma: S12 ALMERE HERO · 17,250 s" style="aspect-ratio: 16 / 9" loading="lazy" decoding="async"><span class="label">S12 ALMERE HERO · 17,250 s</span></li></ol><ul class="artifact__lines"><li>Dodici scene e il cartello finale, coi tagli esatti al fotogramma.</li><li>La scena 2 dura 25 fotogrammi: poco più di un secondo.</li><li>Il montaggio è uno script: rilanciato, ricostruisce la stessa timeline.</li></ul><figcaption class="artifact__caption">Lo spot del profumo: sei dei dodici stacchi, coi tempi del progetto di montaggio in DaVinci Resolve.</figcaption></figure>
-</li>
-<li class="station" id="postazione-suono" data-station="suono" data-at="28,30.4">
-  <div class="station__head">
-    <p class="label station__n"><span class="station__lamp" aria-hidden="true"></span>06 / 06</p>
-    <h3 class="station__title reveal"><span class="line"><span>Suono</span></span></h3>
-    <p class="station__line">Musica, atmosfera e suoni di scena, ognuno sulla sua traccia.</p>
-  </div>
-  <figure class="artifact artifact--image"><picture><source media="(min-width: 900px)" srcset="/stations/suono-lg.jpg"><img src="/stations/suono-sm.jpg" alt="Forma d&#39;onda dell&#39;audio dello spot del profumo." style="aspect-ratio: 5 / 1" loading="lazy" decoding="async"></picture><ul class="artifact__lines"><li>A1 · la musica, sotto a tutto, dal primo fotogramma</li><li>A2 · un solo suono d&#39;atmosfera, per la scena 1</li><li>A3 · l&#39;audio nato con le clip, su tutte e dodici le scene, in sync</li></ul><figcaption class="artifact__caption">La forma d&#39;onda del mix dello spot del profumo, calcolata dal film; le tracce, dal progetto di montaggio.</figcaption></figure>
-</li>
-        </ol>
-        <div class="set__close">
-          <h2 class="title reveal"><span class="line"><span>Una troupe intera,</span></span><span class="line"><span><em>a tua disposizione.</em></span></span></h2>
-        </div>
-        <div class="set__cue" aria-hidden="true"><div class="rail"><i class="rail__fill"></i><b></b><b></b><b></b><b></b><b></b><b></b></div><span class="cue__txt label">Scorri</span></div>
-      </div>
-    </section>
-
-    <section class="titles" id="gancio" aria-labelledby="titles-title">
-      <div class="titles__pin">
-        <div class="titles__stage" data-seg="4" aria-hidden="true">
-  <video class="titles__video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback data-src-titles="/media/_titoli/titoli-sm.mp4" data-src-titles-hd="/media/_titoli/titoli-lg.mp4"></video>
-  <div class="titles__mask"><span class="titles__word">Profumo</span><span class="titles__word">Bevanda</span><span class="titles__word">Automotive</span><span class="titles__word">Pelletteria</span><span class="titles__word">Sport</span><span class="titles__word">Gelato</span><span class="titles__word">Food</span><span class="titles__word">Skincare</span><span class="titles__word">Tè freddo</span><span class="titles__word">Energy drink</span></div>
-  <div class="titles__outline"><span class="titles__word">Profumo</span><span class="titles__word">Bevanda</span><span class="titles__word">Automotive</span><span class="titles__word">Pelletteria</span><span class="titles__word">Sport</span><span class="titles__word">Gelato</span><span class="titles__word">Food</span><span class="titles__word">Skincare</span><span class="titles__word">Tè freddo</span><span class="titles__word">Energy drink</span></div>
-  <div class="titles__caps"><div class="titles__cap"><span class="label"><b>01</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>02</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>03</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>04</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>05</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>06</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>07</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>08</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>09</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div><div class="titles__cap"><span class="label"><b>10</b> · spot di prodotto</span><span class="titles__gap"></span><span class="titles__light"></span></div></div>
-</div>
-<h2 class="titles__open" id="titles-title"><span class="titles__brand">Ether Motion</span> <em>presenta</em></h2>
-<div class="titles__end">
-  <ol class="titles__credits"><li><span class="label">spot di prodotto</span><b>Profumo</b></li><li><span class="label">spot di prodotto</span><b>Bevanda</b></li><li><span class="label">spot di prodotto</span><b>Automotive</b></li><li><span class="label">spot di prodotto</span><b>Pelletteria</b></li><li><span class="label">spot di prodotto</span><b>Sport</b></li><li><span class="label">spot di prodotto</span><b>Gelato</b></li><li><span class="label">spot di prodotto</span><b>Food</b></li><li><span class="label">spot di prodotto</span><b>Skincare</b></li><li><span class="label">spot di prodotto</span><b>Tè freddo</b></li><li><span class="label">spot di prodotto</span><b>Energy drink</b></li></ol>
-  <p class="titles__closing">Dieci marchi. <em>Tutti inventati da noi.</em></p>
-</div>
-      </div>
-    </section>
-
-    <section class="works lavori" id="lavoro" aria-labelledby="works-title" data-vista="indice" data-filtro="tutto">
-      <header class="works__head lavori__testa">
-        <p class="label">Il lavoro</p>
-        <h2 class="title reveal" id="works-title"><span class="line"><span>Progetti originali.</span></span><span class="line"><span><em>Tutti nostri.</em></span></span></h2>
-        <div class="filters lavori__filtro" role="group" aria-label="Filtra i lavori" hidden>
-          <button class="chip" type="button" data-filtro="tutto" aria-pressed="true">Tutto</button>
-          <button class="chip" type="button" data-filtro="pubblicita" aria-pressed="false">Pubblicità</button>
-          <button class="chip" type="button" data-filtro="cinema" aria-pressed="false">Cinematografico</button>
-          <button class="chip" type="button" data-filtro="reel" aria-pressed="false">Reel</button>
-        </div>
-        <div class="lavori__interruttore" role="group" aria-label="Come vedere i lavori" hidden>
-          <button type="button" data-vista-btn="indice" aria-pressed="true">Indice</button>
-          <button type="button" data-vista-btn="rullo" aria-pressed="false">Rullo</button>
-        </div>
-      </header>
-      <div class="lavori__indice"></div>
-      <div class="lavori__rullo"></div>
-      <!-- La griglia di sempre: resta per chi non ha JavaScript e finché la parte dei lavori non si è montata. -->
-      <div class="works__grid">
-        <article class="work" id="lavoro-almere" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/almere/film-sm.mp4" data-play="almere" data-title="Profumo" aria-label="Guarda Profumo con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/almere/poster-lg.jpg"><img class="work__poster" src="/media/almere/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/almere/loop-sm.mp4" data-src-hd="/media/almere/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Profumo</h3>
-    <p class="work__line">Vetro, luce e notte: un profumo raccontato come un film.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-bun" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/bun/film-sm.mp4" data-play="bun" data-title="Food" aria-label="Guarda Food con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/bun/poster-lg.jpg"><img class="work__poster" src="/media/bun/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/bun/loop-sm.mp4" data-src-hd="/media/bun/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Food</h3>
-    <p class="work__line">Calore, consistenza, morso.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-volt" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/volt/film-sm.mp4" data-play="volt" data-title="Energy drink" aria-label="Guarda Energy drink con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/volt/poster-lg.jpg"><img class="work__poster" src="/media/volt/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/volt/loop-sm.mp4" data-src-hd="/media/volt/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Energy drink</h3>
-    <p class="work__line">Un gesto, un lampo, il marchio.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-noirleaf" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/noirleaf/film-sm.mp4" data-play="noirleaf" data-title="Tè freddo" aria-label="Guarda Tè freddo con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/noirleaf/poster-lg.jpg"><img class="work__poster" src="/media/noirleaf/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/noirleaf/loop-sm.mp4" data-src-hd="/media/noirleaf/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Tè freddo</h3>
-    <p class="work__line">Cinque gusti, una terrazza, un&#39;estate.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-vanta" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/vanta/film-sm.mp4" data-play="vanta" data-title="Sport" aria-label="Guarda Sport con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/vanta/poster-lg.jpg"><img class="work__poster" src="/media/vanta/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/vanta/loop-sm.mp4" data-src-hd="/media/vanta/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Sport</h3>
-    <p class="work__line">Una corsa all&#39;alba, e il motivo per farne un&#39;altra.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-nova" data-family="pubblicita" data-aspect="16:9">
-  <a class="work__media" href="/media/nova/film-sm.mp4" data-play="nova" data-title="Automotive" aria-label="Guarda Automotive con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/nova/poster-lg.jpg"><img class="work__poster" src="/media/nova/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/nova/loop-sm.mp4" data-src-hd="/media/nova/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Automotive</h3>
-    <p class="work__line">Dalla città bagnata alla montagna, all&#39;alba.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-agru" data-family="pubblicita" data-aspect="9:16">
-  <a class="work__media" href="/media/agru/film-sm.mp4" data-play="agru" data-title="Bevanda" aria-label="Guarda Bevanda con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/agru/poster-lg.jpg"><img class="work__poster" src="/media/agru/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/agru/loop-sm.mp4" data-src-hd="/media/agru/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Bevanda</h3>
-    <p class="work__line">Una lattina, il ghiaccio, il mare.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-terrana" data-family="pubblicita" data-aspect="9:16">
-  <a class="work__media" href="/media/terrana/film-sm.mp4" data-play="terrana" data-title="Pelletteria" aria-label="Guarda Pelletteria con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/terrana/poster-lg.jpg"><img class="work__poster" src="/media/terrana/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/terrana/loop-sm.mp4" data-src-hd="/media/terrana/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Pelletteria</h3>
-    <p class="work__line">La pelle si apre, si ricompone e resta.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-verdea" data-family="pubblicita" data-aspect="9:16">
-  <a class="work__media" href="/media/verdea/film-sm.mp4" data-play="verdea" data-title="Gelato" aria-label="Guarda Gelato con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/verdea/poster-lg.jpg"><img class="work__poster" src="/media/verdea/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/verdea/loop-sm.mp4" data-src-hd="/media/verdea/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Gelato</h3>
-    <p class="work__line">Pistacchio vero, in riva al mare.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-luvia" data-family="pubblicita" data-aspect="9:16">
-  <a class="work__media" href="/media/luvia/film-sm.mp4" data-play="luvia" data-title="Skincare" aria-label="Guarda Skincare con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/luvia/poster-lg.jpg"><img class="work__poster" src="/media/luvia/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/luvia/loop-sm.mp4" data-src-hd="/media/luvia/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Pubblicità · spot di prodotto</p>
-    <h3 class="work__title">Skincare</h3>
-    <p class="work__line">Una goccia, e la pelle rifiorisce.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-resolare" data-family="cinema" data-aspect="16:9">
-  <a class="work__media" href="/media/resolare/film-sm.mp4" data-play="resolare" data-title="Re Solare" aria-label="Guarda Re Solare con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/resolare/poster-lg.jpg"><img class="work__poster" src="/media/resolare/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/resolare/loop-sm.mp4" data-src-hd="/media/resolare/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Cinematografico · cortometraggio</p>
-    <h3 class="work__title">Re Solare</h3>
-    <p class="work__line">Un duello in cima al mondo.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-vichinghi" data-family="reel" data-aspect="9:16">
-  <a class="work__media" href="/media/vichinghi/film-sm.mp4" data-play="vichinghi" data-title="Sketch con aggancio" aria-label="Guarda Sketch con aggancio con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/vichinghi/poster-lg.jpg"><img class="work__poster" src="/media/vichinghi/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/vichinghi/loop-sm.mp4" data-src-hd="/media/vichinghi/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Reel · sketch</p>
-    <h3 class="work__title">Sketch con aggancio</h3>
-    <p class="work__line">Una signora in auto, due vichinghi sul sedile: uno sketch che porta dentro i nostri spot.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-zara" data-family="reel" data-aspect="9:16">
-  <a class="work__media" href="/media/zara/film-sm.mp4" data-play="zara" data-title="Motion design che spiega" aria-label="Guarda Motion design che spiega con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/zara/poster-lg.jpg"><img class="work__poster" src="/media/zara/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/zara/loop-sm.mp4" data-src-hd="/media/zara/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Reel · motion design</p>
-    <h3 class="work__title">Motion design che spiega</h3>
-    <p class="work__line">Perché un negozio senza spot riempie la strada: la psicologia, disegnata e animata.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-<article class="work" id="lavoro-matita" data-family="reel" data-aspect="9:16">
-  <a class="work__media" href="/media/matita/film-sm.mp4" data-play="matita" data-title="Motion design con aggancio" aria-label="Guarda Motion design con aggancio con audio">
-    <picture><source media="(min-width: 900px)" srcset="/media/matita/poster-lg.jpg"><img class="work__poster" src="/media/matita/poster-sm.jpg" alt="" loading="lazy" decoding="async"></picture>
-    <video class="work__loop" muted loop playsinline preload="none" data-src="/media/matita/loop-sm.mp4" data-src-hd="/media/matita/loop-lg.mp4" aria-hidden="true"></video>
-    <span class="work__cue label">Guarda con audio</span>
-  </a>
-  <div class="work__meta">
-    <p class="label work__kind">Reel · motion design</p>
-    <h3 class="work__title">Motion design con aggancio</h3>
-    <p class="work__line">Un ago, una matita, e il trucco che ti tiene fermo fino alla fine.</p>
-    <p class="work__note">Progetto originale · realizzato con AI</p>
-  </div>
-</article>
-      </div>
-    </section>
-
-    <section class="servizi" id="servizi" aria-labelledby="services-title">
-      <header class="servizi__testa">
-        <p class="label">Cosa facciamo</p>
-        <h2 class="title reveal" id="services-title"><span class="line"><span>Uno studio vero.</span></span><span class="line"><span><em>Strumenti nuovi.</em></span></span></h2>
-      </header>
-      <!-- L'elenco è la sezione per chi non ha JavaScript e col movimento ridotto; sul computer diventa il foglio di produzione, sul
-           telefono le schede impilate (src/sections/servizi.ts legge testi e abbinamenti da qui: una fonte sola). I film accanto ai
-           servizi sono solo lavori che NON stanno nei titoli di testa; «Assistente digitale» ha la clip di /media/promo/ (senza audio).
-           17/11/2026: tolto «Video UGC» (la clip con l'avatar non era all'altezza); «Spot pubblicitari» ora mostra lo sketch dei
-           vichinghi, che porta dentro i nostri spot verticali. -->
-      <ol class="servizi__elenco">
-        <li class="servizi__voce" data-aspect="9:16" data-loop="/media/vichinghi/loop-sm.mp4" data-poster="/media/vichinghi/poster-sm.jpg" data-secondi="46">
-          <div class="servizi__voce-testo"><span class="label">01</span><h3>Spot pubblicitari</h3><p>Dal concept al film finito: regia, immagini, montaggio, voce e musica. Partiamo dalle foto del tuo prodotto: niente set e niente spedizioni.</p></div>
-          <a class="servizi__locandina" href="/media/vichinghi/film-sm.mp4" data-play="vichinghi" data-title="Sketch con aggancio" aria-label="Guarda Sketch con aggancio con audio"><img src="/media/vichinghi/poster-sm.jpg" alt="" loading="lazy" decoding="async"><span class="label"><b>▶</b> Sketch con aggancio</span></a>
-        </li>
-        <li class="servizi__voce" data-aspect="9:16" data-loop="/media/zara/loop-sm.mp4" data-poster="/media/zara/poster-sm.jpg" data-secondi="80">
-          <div class="servizi__voce-testo"><span class="label">02</span><h3>Contenuti social</h3><p>Reel, TikTok e post pensati per fermare il pollice. Ai clienti proponiamo serie a uscita fissa, non un video singolo.</p></div>
-          <a class="servizi__locandina" href="/media/zara/film-sm.mp4" data-play="zara" data-title="Motion design che spiega" aria-label="Guarda Motion design che spiega con audio"><img src="/media/zara/poster-sm.jpg" alt="" loading="lazy" decoding="async"><span class="label"><b>▶</b> Motion design che spiega</span></a>
-        </li>
-        <li class="servizi__voce" data-aspect="16:9" data-loop="/media/resolare/loop-sm.mp4" data-poster="/media/resolare/poster-sm.jpg" data-secondi="42">
-          <div class="servizi__voce-testo"><span class="label">03</span><h3>Siti web</h3><p>Siti veloci e curati, che raccontano il marchio come lo racconta un film.</p></div>
-          <a class="servizi__locandina" href="/media/resolare/film-sm.mp4" data-play="resolare" data-title="Re Solare" aria-label="Guarda Re Solare con audio"><img src="/media/resolare/poster-sm.jpg" alt="" loading="lazy" decoding="async"><span class="label"><b>▶</b> Re Solare</span></a>
-        </li>
-        <li class="servizi__voce" data-aspect="9:16" data-loop="/media/promo/assistente.mp4" data-poster="/media/promo/assistente.jpg">
-          <div class="servizi__voce-testo"><span class="label">04</span><h3>Assistente digitale</h3><p>Risponde ai tuoi clienti su WhatsApp e sul sito, a ogni ora, con la voce del tuo marchio.</p></div>
-          <span class="servizi__locandina servizi__locandina--muta"><img src="/media/promo/assistente.jpg" alt="" loading="lazy" decoding="async"><span class="label">Clip · senza audio</span></span>
-        </li>
-      </ol>
-      <div class="servizi__promo">
-        <p class="label servizi__promo-label">Scena · 06 — Fuori copione</p>
-        <span class="servizi__promo-luce" aria-hidden="true"></span>
-        <a class="servizi__promo-link" href="/prezzi/">Vedi i prezzi per i primi 5 clienti</a>
-        <p class="label servizi__promo-data">Prezzo per i primi 5 clienti</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contatto" aria-labelledby="contact-title" data-mirino="Scrivici">
-      <h2 class="title reveal" id="contact-title"><span class="line"><span>Raccontaci il prodotto.</span></span></h2>
-      <p class="lead">Ti rispondiamo con un'idea.</p>
-      <div class="credits" aria-label="Titoli di coda">
-  <p class="label credits__cap">Titoli di coda</p>
-  <ol class="credits__list"><li><span class="credits__ruolo">Regia</span><span class="credits__nome">Ether Motion</span></li><li><span class="credits__ruolo">Casting</span><span class="credits__nome">Ether Motion</span></li><li><span class="credits__ruolo">Scenografia e prodotto</span><span class="credits__nome">Ether Motion</span></li><li><span class="credits__ruolo">Fotografia</span><span class="credits__nome">Ether Motion</span></li><li><span class="credits__ruolo">Montaggio</span><span class="credits__nome">Ether Motion</span></li><li><span class="credits__ruolo">Suono</span><span class="credits__nome">Ether Motion</span></li></ol>
-  <p class="credits__prod"><span class="label">Una produzione</span><b>Ether Motion</b></p>
-</div>
-<div class="ciak" aria-hidden="true"><div class="clap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="label ciak__scritta">Fine riprese</p></div>
-<div class="contact__cta"><a class="button button--plain contact__btn" href="https://wa.me/393921248023" rel="noopener">Scrivici su WhatsApp</a><a class="button button--plain contact__btn" href="mailto:info@ethermotion.it">Scrivici un'email</a></div>
-<ul class="contact__icons">
-<li><a class="social" href="https://instagram.com/ethermotion.it" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.8" fill="currentColor"/></svg></a></li>
-<li><a class="social" href="https://facebook.com/122104037145505850" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h2.7l.5-3.2H14V7.8c0-.9.4-1.6 1.700-1.6H17V3.400A20 20 0 0 0 14.600 3.200C12.200 3.200 10.800 4.600 10.800 7.300v2.500H8V13h2.800v8z"/></svg></a></li>
-<li><a class="social" href="https://threads.com/@ethermotion.it" aria-label="Threads" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12) scale(1.45) translate(-12 -12.200)"><path d="M16.800 11.200c-.3-2.600-1.900-4-4.700-4-2.900 0-4.700 1.900-4.700 5s1.800 5.100 4.600 5.100c2.600 0 4.300-1.300 4.300-3.100 0-1.900-1.600-2.900-3.600-2.900-1.600 0-2.600.7-2.600 1.800 0 1 .9 1.700 2.100 1.700 1.700 0 2.600-1.300 2.600-3.800"/></g></svg></a></li>
-<li><a class="social" href="https://tiktok.com/@ether.motion" aria-label="TikTok" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.500v10.800a3.600 3.600 0 1 1-3.600-3.600"/><path d="M14 3.500c.3 2.300 1.800 3.800 4 4"/></svg></a></li>
-</ul>
-    </section>
-  </main>
-
-  <footer class="footer"><p class="label">© 2026 Ether Motion · EtereLabs</p></footer>
-
-  <dialog class="player" id="player" aria-labelledby="player-title" data-lenis-prevent>
-    <div class="player__bar">
-      <p class="label"><span class="player__rec" aria-hidden="true"></span>In riproduzione</p>
-      <h2 class="player__title" id="player-title"></h2>
-      <button class="player__close" type="button">Chiudi</button>
+  <!-- LAVORI -->
+  <section class="works" id="lavori">
+    <div class="in hd">
+      <div><h2 class="rv">I nostri lavori.</h2><p class="rv">Guardali con l’audio. Tutto quello che vedi è fatto da noi.</p></div>
+      <div class="seg rv" role="group" aria-label="Filtra i lavori"><button type="button" aria-pressed="true" data-f="tutti">Tutti</button><button type="button" aria-pressed="false" data-f="spot">Spot</button><button type="button" aria-pressed="false" data-f="social">Social</button><button type="button" aria-pressed="false" data-f="ugc">Video UGC</button></div>
     </div>
-    <video class="player__video" controls playsinline></video>
-  </dialog>
+    <div class="strip" id="strip" tabindex="0" aria-label="I nostri lavori"></div>
+    <div class="in"><div class="nav2"><button type="button" id="wprev" aria-label="Lavoro precedente">‹</button><button type="button" id="wnext" aria-label="Lavoro successivo">›</button></div></div>
+  </section>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Guarda il lavoro"><span class="t" id="lbt"></span><button type="button" class="x" id="lbx" aria-label="Chiudi">✕</button><video id="lbv" controls playsinline></video></div>
+
+  <!-- TOUR COL TELEFONO -->
+  <h2 class="tourhead rv">Cinque servizi. <span>Un solo telefono: quello dei tuoi clienti.</span></h2>
+  <section class="tour" id="tour">
+    <div class="stick">
+      <div class="txt" id="txt">
+        <article class="on"><span class="ch">Farsi trovare</span><h3>Sito web.</h3><p>La vetrina sempre aperta. <b>Veloce sul telefono</b>, facile da trovare, con un tasto per prenotare.</p></article>
+        <article><span class="ch">Farsi trovare</span><h3>Contenuti social.</h3><p>Reel e TikTok in serie, <b>a uscita fissa</b>. Un appuntamento che fa crescere il profilo.</p></article>
+        <article><span class="ch">Farsi scegliere</span><h3>Spot.</h3><p>Un piccolo film dalle foto che hai già. <b>Niente set, pronto in circa una settimana.</b></p></article>
+        <article><span class="ch">Farsi scegliere</span><h3>Video UGC.</h3><p>Video nello stile dei creator. <b>Fanno fidare</b> chi non ti conosce ancora.</p></article>
+        <article><span class="ch">Non perdere nessuno</span><h3>Assistente digitale.</h3><p>Risponde su Instagram, WhatsApp e sul sito. <b>Anche alle 23:40.</b></p></article>
+      </div>
+
+      <div class="phone" aria-hidden="true"><div class="scr">
+        <div class="island"></div><div class="sb"><span id="clk">9:41</span><span>●●● ▮</span></div>
+        <div class="lay s1 on"><div class="site"><img src="img-nuovo/sito-esempio.jpg" alt="" loading="lazy"></div></div>
+        <div class="lay s2"><video class="pv" muted playsinline preload="none" data-list="gelato"></video><div class="pb"><i></i><i></i><i></i></div>
+          <div class="side"><span><b class="h">♥</b>2.481</span><span><b>💬</b>96</span><span><b>↗</b>Invia</span></div>
+          <div class="cap"><b>gelateria.sole</b>Episodio 3 della serie «Gusti di stagione».</div></div>
+        <div class="lay s3"><video class="pv" muted playsinline preload="none" data-list="terrana,luvia,agru"></video><div class="lbl"><small>Spot</small><b></b></div><div class="dots"></div></div>
+        <div class="lay s4"><video class="pv" muted playsinline preload="none" data-list="ugc-terrana,ugc-korva"></video><span class="rec">REC</span><div class="lbl"><small>Video UGC</small><b></b></div><div class="dots"></div></div>
+        <div class="lay s5"><div class="top"><span class="av">TR</span><span><b>Trattoria da Rosa</b><small>● risponde subito</small></span></div>
+          <div class="ms" id="chat"><div class="clock">Oggi 23:40</div></div></div>
+      </div></div>
+
+      <div class="rail" id="rail">
+        <button type="button" class="on"><i></i>Sito web</button>
+        <button type="button"><i></i>Social</button>
+        <button type="button"><i></i>Spot</button>
+        <button type="button"><i></i>Video UGC</button>
+        <button type="button"><i></i>Assistente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCHÉ -->
+  <section class="light" id="perche">
+    <div class="in">
+      <h2 class="h2 rv">Tutto in un posto. <span>Finalmente.</span></h2>
+      <p class="lede rv">Niente cinque fornitori diversi da inseguire. Un numero da chiamare, e ci pensiamo noi.</p>
+      <div class="bento">
+        <div class="tile w4 dark rv"><span class="k">Assistente digitale</span><div class="big">24/7</div><h3>Non dorme. Non va in ferie.</h3><p>Risponde ai clienti, prenota, manda menù e listini. A te arriva solo quello che conta.</p><a class="more" href="#contatti">Provalo sulla tua attività</a><div class="ring"></div></div>
+        <div class="tile w2 rv"><span class="k">Spot</span><div class="big">7</div><h3>giorni circa.</h3><p>Partiamo dalle foto che hai già. Niente set, niente spedizioni.</p></div>
+        <div class="tile w2 rv"><span class="k">Prima di pagare</span><h3>Vedi l’anteprima.</h3><p>Si parte solo quando ti convince. Senza sorprese.</p><a class="more" href="#come">Come funziona</a></div>
+        <div class="tile w4 rv"><span class="k">Per chi lavoriamo</span><h3>Attività vere, con clienti veri.</h3><p>Ristoranti, hotel, B&amp;B, agriturismi, negozi e showroom.</p>
+          <div class="chips"><span>Ristoranti</span><span>Hotel e B&amp;B</span><span>Agriturismi</span><span>Showroom</span><span>Negozi</span><span>Autosaloni</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFRONTO -->
+  <section class="compare" id="confronto">
+    <div class="in">
+      <h2 class="h2 rv">Di cosa ha bisogno la tua attività?</h2>
+      <div class="cols">
+        <div class="col rv"><svg viewBox="0 0 64 64" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14"/></svg>
+          <span class="ch">Capitolo uno</span><h3>Farsi trovare</h3><p>Chi ti cerca sul telefono deve trovarti, e trovarti bene.</p><ul><li>Sito web</li><li>Contenuti social</li></ul></div>
+        <div class="col rv"><svg viewBox="0 0 64 64" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="6"/><path d="M28 24l12 8-12 8z" fill="#6d28d9"/></svg>
+          <span class="ch">Capitolo due</span><h3>Farsi scegliere</h3><p>Tra due posti uguali, si sceglie quello che si è visto meglio.</p><ul><li>Spot</li><li>Video UGC</li></ul></div>
+        <div class="col rv"><svg viewBox="0 0 64 64" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"><path d="M10 14h44v28H30l-12 10V42h-8z"/><path d="M22 28h0M32 28h0M42 28h0" stroke-width="5" stroke-linecap="round"/></svg>
+          <span class="ch">Capitolo tre</span><h3>Non perdere nessuno</h3><p>Ogni messaggio riceve risposta, a qualsiasi ora.</p><ul><li>Assistente digitale</li><li>Prenotazioni e contatti</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COME FUNZIONA -->
+  <section class="how" id="come">
+    <div class="in"><h2 class="h2 rv">Come funziona.</h2></div>
+    <div class="car" id="car" tabindex="0" aria-label="Come funziona, quattro passi">
+      <div class="card" style="--img:url(img-nuovo/come-1.jpg);--g:linear-gradient(165deg,#312e81,#6d28d9 60%,#a855f7)"><div><span class="n">Passo 1</span><h3>Ci racconti la tua attività.</h3></div><p>Una chiacchierata su WhatsApp o in videochiamata. Cosa vendi, a chi, cosa ti manca.</p></div>
+      <div class="card" style="--img:url(img-nuovo/come-2.jpg);--g:linear-gradient(165deg,#3b0764,#9d174d 70%,#f472b6)"><div><span class="n">Passo 2</span><h3>Ti proponiamo un’idea.</h3></div><p>Ti diciamo cosa serve davvero. Anche se è meno di quello che pensavi.</p></div>
+      <div class="card" style="--img:url(img-nuovo/come-3.jpg);--g:linear-gradient(165deg,#0c4a6e,#0e7490 60%,#22d3ee)"><div><span class="n">Passo 3</span><h3>Vedi prima di pagare.</h3></div><p>Ti mostriamo un’anteprima. Si parte solo quando ti convince.</p></div>
+      <div class="card" style="--img:url(img-nuovo/come-4.jpg);--g:linear-gradient(165deg,#1c1917,#78350f 60%,#f59e0b)"><div><span class="n">Passo 4</span><h3>Restiamo con te.</h3></div><p>Pubblichiamo, aggiorniamo e guardiamo i numeri insieme, mese dopo mese.</p></div>
+    </div>
+    <div class="in"><div class="car-nav"><button type="button" id="cprev" aria-label="Indietro">‹</button><button type="button" id="cnext" aria-label="Avanti">›</button></div></div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="final" id="contatti">
+    <div class="in">
+      <h2 class="rv">Il tuo prossimo cliente ti sta già cercando.</h2>
+      <p class="rv">Raccontaci cosa fai. Ti rispondiamo con un’idea concreta.</p>
+      <div class="ctas rv"><a class="pill" href="https://wa.me/393921248023" target="_blank" rel="noopener">Scrivici su WhatsApp</a><a class="more" href="https://instagram.com/ethermotion.it" target="_blank" rel="noopener">Seguici su Instagram</a></div>
+      <div class="num">+39 392 124 8023 · info@ethermotion.it</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Le chat e i numeri nelle schermate sono esempi.</span>
+    <div class="row"><span>Ether Motion · Il reparto digitale della tua attività · Palermo</span>
+      <span class="links"><a href="https://instagram.com/ethermotion.it" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ether.motion" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/393921248023" target="_blank" rel="noopener">WhatsApp</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function(v,a,b){return Math.max(a,Math.min(b,v));};
+  var vh = function(){return innerHeight;};
+
+  // HERO: il logo parte grande e sfocato e si allontana; il testo sale e svanisce
+  var hero = document.getElementById('hero'), hs = hero.querySelector('.stick');
+  function heroUpd(){ if(reduce) return; var r = hero.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh()), 0, 1);
+    hs.style.setProperty('--ms', (1.5 - p*0.95).toFixed(3));
+    hs.style.setProperty('--mb', (6 - p*6).toFixed(1)+'px');
+    hs.style.setProperty('--mo', (0.3 + p*0.7).toFixed(3));
+    hs.style.setProperty('--co', (1 - p*1.6).toFixed(3));
+    hs.style.setProperty('--cy', (-p*80).toFixed(1)+'px'); }
+
+  // MANIFESTO: le parole si accendono mentre scorri
+  var mani = document.getElementById('mani'), lns = [].slice.call(mani.querySelectorAll('.ln')), fin = mani.querySelector('.fin');
+  function maniUpd(){ var r = mani.getBoundingClientRect(), p = reduce ? 1 : clamp(-r.top / (r.height - vh()), 0, 1);
+    lns.forEach(function(l,i){ var a = i*0.26, x = clamp((p - a) / 0.26, 0, 1), last = i === lns.length-1;
+      var o = x < .35 ? x/.35 : (last ? 1 : clamp(1 - (x-.7)/.3, 0, 1)), s = 1.15 - Math.min(x,.5)*0.3 - (x>.7 && !last ? (x-.7)*.4 : 0);
+      if (last && p > .82) { o = 1; s = 1 - (p-.82)*.6; }
+      if (reduce) { o = last ? 1 : 0; s = 1; }
+      l.style.setProperty('--o', o.toFixed(3)); l.style.setProperty('--s', s.toFixed(3)); l.style.setProperty('--b', ((1-Math.min(x/.35,1))*10).toFixed(1)+'px'); });
+    var f = reduce ? 1 : clamp((p - .8) / .15, 0, 1); fin.style.setProperty('--o', f.toFixed(3)); fin.style.setProperty('--y', ((1-f)*20).toFixed(1)+'px'); }
+
+  var W = [
+    ['almere','Spot','Profumo','16/9'],['terrana','Spot','Pelletteria','9/16'],
+    ['ugc-terrana','Video UGC','Recensione di una borsa','9/16'],['noirleaf','Spot','Tè freddo','16/9'],['luvia','Spot','Skincare','9/16'],['bun','Spot','Burger','16/9'],
+    ['barbiere','Social','Il trailer del barbiere','9/16'],['vanta','Spot','Scarpe sportive','16/9'],['forno-marta','Social','Il forno di Marta','9/16'],['agru','Spot','Bevanda','9/16'],['gelato','Spot','Gelato al pistacchio','9/16'],
+    ['pizzeria','Social','La pizza da Hollywood','9/16'],['ugc-korva','Video UGC','Intervista in strada','9/16']];
+  // TOUR: il telefono cambia schermata
+  var tour = document.getElementById('tour'), lays = [].slice.call(tour.querySelectorAll('.lay')), arts = [].slice.call(tour.querySelectorAll('.txt article')), rail = [].slice.call(tour.querySelectorAll('.rail button')), cur = -1;
+  function setStage(i){ if(i===cur) return; cur = i;
+    lays.forEach(function(l,k){l.classList.toggle('on',k===i);}); arts.forEach(function(a,k){a.classList.toggle('on',k===i);}); rail.forEach(function(b,k){b.classList.toggle('on',k===i);});
+    pvRun(i); if(i===4) chatRun(); }
+  function tourUpd(){ var r = tour.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh()), 0, .999); setStage(Math.floor(p*5)); }
+  rail.forEach(function(b,k){ b.onclick = function(){ var top = tour.offsetTop + (tour.offsetHeight - vh()) * (k + .5) / 5; scrollTo({top: top, behavior: reduce?'auto':'smooth'}); }; });
+
+  // video veri nel telefono: i nostri lavori verticali, uno dopo l'altro
+  var NOMI = {}; W.forEach(function(w){ NOMI[w[0]] = w[2]; });
+  var pvs = lays.map(function(l){ var v = l.querySelector('video.pv'); if(!v) return null;
+    var list = v.dataset.list.split(','), k = 0, lb = l.querySelector('.lbl b'), dots = l.querySelector('.dots');
+    if (dots) dots.innerHTML = list.length > 1 ? list.map(function(){return '<i></i>';}).join('') : '';
+    function load(){ v.poster = 'lavori/' + list[k] + '.jpg'; v.src = 'lavori/' + list[k] + '-loop.mp4'; v.loop = list.length === 1;
+      if (lb) lb.textContent = NOMI[list[k]] || ''; if (dots) [].forEach.call(dots.children, function(d,j){ d.classList.toggle('on', j===k); }); }
+    v.addEventListener('ended', function(){ k = (k + 1) % list.length; load(); v.play().catch(function(){}); });
+    return { play: function(){ if (!v.src) load(); if (!reduce) v.play().catch(function(){}); }, stop: function(){ v.pause(); } }; });
+  function pvRun(i){ if(!pvs) return; pvs.forEach(function(p,k){ if(!p) return; if(k===i) p.play(); else p.stop(); }); }
+  // Assistente
+  var chat = document.getElementById('chat'), ct = [], lines = [['u','Ciao, domani sera avete posto per 4?'],['a','Ciao! Sì, alle 20:00 o alle 21:30. Quale preferisci?'],['u','Alle 20 👍'],['a','Fatto! Tavolo per 4 domani alle 20:00. A domani!']];
+  function chatRun(){ ct.forEach(clearTimeout); ct=[]; chat.innerHTML = '<div class="clock">Oggi 23:40</div>'; var t = 200;
+    lines.forEach(function(l){ var m = document.createElement('div'); m.className = 'm ' + l[0]; m.textContent = l[1]; chat.appendChild(m); ct.push(setTimeout(function(){m.classList.add('on');}, reduce?0:t)); t += l[0]==='a' ? 1300 : 900; }); }
+  // ora
+  var clk = document.getElementById('clk'); var d = new Date(); clk.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0');
+
+
+  // LAVORI
+  var strip = document.getElementById('strip');
+  W.forEach(function(w){ var b = document.createElement('button'); b.type = 'button'; b.className = 'wk' + (w[3]==='9/16' ? ' vert' : ''); b.dataset.k = w[1]==='Spot'?'spot':(w[1]==='Social'?'social':'ugc'); b.style.setProperty('--ar', w[3]);
+    b.innerHTML = '<span class="v"><img alt="" loading="lazy" src="lavori/'+w[0]+'.jpg"><video muted playsinline loop preload="none" data-src="lavori/'+w[0]+'-loop.mp4"></video><span class="play" aria-hidden="true">▶</span></span><span class="cap"><small>'+w[1]+'</small><b>'+w[2]+'</b></span>';
+    b.setAttribute('aria-label', 'Guarda: ' + w[1] + ', ' + w[2]);
+    b.onclick = function(){ openLb(w); }; strip.appendChild(b); });
+  var vids = [].slice.call(strip.querySelectorAll('video'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function(){}); } else v.pause(); }); }, { root: null, threshold: .35 });
+    vids.forEach(function(v){ vio.observe(v); });
+  }
+  document.querySelectorAll('.works .seg button').forEach(function(b){ b.onclick = function(){ var f = b.dataset.f;
+    document.querySelectorAll('.works .seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    strip.querySelectorAll('.wk').forEach(function(c){ c.hidden = !(f==='tutti' || c.dataset.k===f); }); strip.scrollTo({left:0}); }; });
+  function wstep(d){ var c = [].slice.call(strip.querySelectorAll('.wk')).filter(function(x){return !x.hidden;})[0]; strip.scrollBy({left: d*(c.offsetWidth+18), behavior: reduce?'auto':'smooth'}); }
+  document.getElementById('wprev').onclick = function(){wstep(-1);}; document.getElementById('wnext').onclick = function(){wstep(1);};
+  strip.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){e.preventDefault();wstep(1);} if(e.key==='ArrowLeft'){e.preventDefault();wstep(-1);} });
+  var lb = document.getElementById('lb'), lbv = document.getElementById('lbv'), lbt = document.getElementById('lbt'), lastFocus = null;
+  function openLb(w){ lastFocus = document.activeElement; lbt.textContent = w[1] + ' · ' + w[2]; lbv.src = 'lavori/' + w[0] + '.mp4'; lbv.poster = 'lavori/' + w[0] + '.jpg'; lb.classList.add('on'); lbv.play().catch(function(){}); document.getElementById('lbx').focus(); }
+  function closeLb(){ lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); if (lastFocus) lastFocus.focus(); }
+  document.getElementById('lbx').onclick = closeLb;
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+
+  // comparse
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    rv.forEach(function(e){ if(e.getBoundingClientRect().top > vh()) e.classList.add('wait'); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el = e.target; setTimeout(function(){el.classList.remove('wait');}, (el.parentElement.querySelectorAll('.rv').length>1 ? [].indexOf.call(el.parentElement.children, el)%4*90 : 0)); io.unobserve(el);} }); }, {rootMargin:'0px 0px -10% 0px'});
+    rv.forEach(function(e){ io.observe(e); });
+  }
+
+  // carosello
+  var car = document.getElementById('car');
+  function step(dir){ var c = car.querySelector('.card'); car.scrollBy({left: dir*(c.offsetWidth+20), behavior: reduce?'auto':'smooth'}); }
+  document.getElementById('cprev').onclick = function(){step(-1);}; document.getElementById('cnext').onclick = function(){step(1);};
+  car.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){e.preventDefault();step(1);} if(e.key==='ArrowLeft'){e.preventDefault();step(-1);} });
+
+  var tick = false;
+  function all(){ tick = false; heroUpd(); maniUpd(); tourUpd(); }
+  addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(all); } }, {passive:true});
+  addEventListener('resize', all);
+  all(); setStage(0);
+})();
+</script>
+
 </body>
 </html>
