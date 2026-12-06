@@ -360,7 +360,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <section class="works" id="lavori">
     <div class="in hd">
       <div><h2 class="rv">I nostri lavori.</h2><p class="rv">Guardali con l’audio. Tutto quello che vedi è fatto da noi.</p></div>
-      <div class="seg rv" role="group" aria-label="Filtra i lavori"><button type="button" aria-pressed="true" data-f="tutti">Tutti</button><button type="button" aria-pressed="false" data-f="spot">Spot</button><button type="button" aria-pressed="false" data-f="social">Social</button><button type="button" aria-pressed="false" data-f="ugc">Video UGC</button></div>
+      <div class="seg rv" role="group" aria-label="Filtra i lavori"><button type="button" aria-pressed="true" data-f="tutti">Tutti</button><button type="button" aria-pressed="false" data-f="spot">Spot</button><button type="button" aria-pressed="false" data-f="ugc">Video UGC</button></div>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="I nostri lavori"></div>
     <div class="in"><div class="nav2"><button type="button" id="wprev" aria-label="Lavoro precedente">‹</button><button type="button" id="wnext" aria-label="Lavoro successivo">›</button></div></div>
@@ -490,8 +490,8 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   var W = [
     ['almere','Spot','Profumo','16/9'],['terrana','Spot','Pelletteria','9/16'],
     ['ugc-terrana','Video UGC','Recensione di una borsa','9/16'],['noirleaf','Spot','Tè freddo','16/9'],['luvia','Spot','Skincare','9/16'],['bun','Spot','Burger','16/9'],
-    ['barbiere','Social','Il trailer del barbiere','9/16'],['vanta','Spot','Scarpe sportive','16/9'],['forno-marta','Social','Il forno di Marta','9/16'],['agru','Spot','Bevanda','9/16'],['gelato','Spot','Gelato al pistacchio','9/16'],
-    ['pizzeria','Social','La pizza da Hollywood','9/16'],['ugc-korva','Video UGC','Intervista in strada','9/16']];
+    ['vanta','Spot','Scarpe sportive','16/9'],['agru','Spot','Bevanda','9/16'],['gelato','Spot','Gelato al pistacchio','9/16'],
+    ['ugc-korva','Video UGC','Intervista in strada','9/16']];
   // TOUR: il telefono cambia schermata
   var tour = document.getElementById('tour'), lays = [].slice.call(tour.querySelectorAll('.lay')), arts = [].slice.call(tour.querySelectorAll('.txt article')), rail = [].slice.call(tour.querySelectorAll('.rail button')), cur = -1;
   function setStage(i){ if(i===cur) return; cur = i;
